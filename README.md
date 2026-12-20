@@ -1,27 +1,16 @@
-<div align="center">
+## I build the tools I work with.
 
- # [![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=1500&pause=500&color=D9E0EE&background=FFFFFF00&center=true&vCenter=true&multiline=false&random=false&repeat=false&width=435&height=66&lines=btw%2C+i+use+arch)](https://git.io/typing-svg)
+Linux desktop engineering, developer infrastructure, and tooling for AI coding agents.
 
-</div>
+**Workstation**  
+[`.dotfiles`](https://github.com/gudkovWay/.dotfiles) — A Wayland workstation (CachyOS, Hyprland Lua, lightweight Quickshell setup) with persistent cgroup v2 resource-aware execution for parallel coding agents.
 
-```
-Deprecated is now deprecated. 
-Please, use deprecated instead of deprecated.
-```
+**Developer tooling**  
+[`tern-companion`](https://github.com/gudkovWay/tern-companion) — Original Rust loopback broker, offline GigaAM speech recognition, and Smart Composer API for mobile workflows, paired with my [`tern`](https://github.com/gudkovWay/tern) Android cockpit fork.
 
+**Desktop integrations**  
+[`shell-openrgb-sync`](https://github.com/gudkovWay/shell-openrgb-sync) & [`shell-gamepad-launcher`](https://github.com/gudkovWay/shell-gamepad-launcher) — Multi-shell (Quickshell & Noctalia) hardware accent sync with LED gamma/night-dimming and a shake-to-open Wayland gamepad launcher.
 
+---
 
-
-
-## Долго выбираешь дистрибутив линукса? Лучше выпей таблетку
-
-**_Кто ты без синтаксического анализатора?_**
-
-- Если не пушить - прод не будет падать
-- Добрые гномы гоняют нули и единицы по проводам, а коты красят кнопки
-- Мне мерж реквест и моему чинчопе тоже
-
-
-
-|    <img src="https://i.imgur.com/2SP4cL8.jpg" align="center" width="200px" height="200px" >    | <img src="https://i.imgur.com/MxCou1y.jpg" align="center" width="200px" height="200px"> |   <img src="https://i.imgur.com/tvZlJSE.jpg" align="center" width="200px" height="200px" >    | <img src="https://i.imgur.com/qEUwtsJ.jpg" align="center" width="200px" height="200px">    |
-| :---------------------------------------------------------------: | :----------------------------------------------------------------: | :----------------------------------------------------------------: | -------------------------------------------------------------------- |
+`Linux` · `Rust` · `Python` · `QML` · `Lua`
