@@ -1,6 +1,6 @@
 <img src="./assets/sidebar.jpg" width="26%" align="right" alt="Moody rainy cyberpunk rooftop overlooking a night megacity">
 
-### Hey, I'm Iurii — aka `gudkovWay`
+### Hey, I'm Iurii — aka `capitalism slave`
 
 **Full-stack engineer with frontend roots and a slight obsession with how things work.**
 
@@ -12,7 +12,7 @@ GitHub is my open-source lab — Linux desktops, developer tooling, and infrastr
 
 <pre>
 ◇  Frontend     TypeScript · Vue 3 · Nuxt
-◆  Backend      APIs · Services · Payments
+◆  Backend      Python · PostgreSQL · APIs · Payments
 ⌘  Engineering  Architecture · Automated testing
 ›  AI tooling   Rust · Python · Agents · cgroups
 ◈  Desktop      Wayland · Quickshell · Vulkan
@@ -22,6 +22,8 @@ GitHub is my open-source lab — Linux desktops, developer tooling, and infrastr
   <a href="https://www.typescriptlang.org/"><img src="./assets/skills/typescript.svg" height="30" alt="TypeScript"></a>
   <a href="https://vuejs.org/"><img src="./assets/skills/vue.svg" height="30" alt="Vue"></a>
   <a href="https://nuxt.com/"><img src="./assets/skills/nuxt.svg" height="30" alt="Nuxt"></a>
+  <a href="https://www.python.org/"><img src="./assets/skills/python.svg" height="30" alt="Python"></a>
+  <a href="https://www.postgresql.org/"><img src="./assets/skills/postgresql.svg" height="30" alt="PostgreSQL"></a>
   <a href="https://github.com/gudkovWay/tern-companion"><img src="./assets/skills/rust.svg" height="30" alt="Rust"></a>
   <a href="https://github.com/gudkovWay/.dotfiles"><img src="./assets/skills/linux.svg" height="30" alt="Linux"></a>
 </p>

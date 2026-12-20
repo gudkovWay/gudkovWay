@@ -44,6 +44,25 @@ SKILLS = [
         ),
     },
     {
+        "file": "python.svg",
+        "label": "Python",
+        "color": "#93c5fd",
+        "paths": (
+            '<path d="M12 3.2c-3.4 0-3.2 1.5-3.2 1.5v1.8h3.4v.8H7.4S4.5 7 4.5 10.6s2.5 3.4 2.5 3.4h1.5v-1.7s-.1-2.3 2.3-2.3h3.6s2.1 0 2.1-2V5.3s.3-2.1-4.5-2.1Z" stroke-width="1.5" stroke-linejoin="round"/>'
+            '<path d="M12 20.8c3.4 0 3.2-1.5 3.2-1.5v-1.8h-3.4v-.8h4.8s2.9.3 2.9-3.3-2.5-3.4-2.5-3.4h-1.5v1.7s.1 2.3-2.3 2.3H9.6s-2.1 0-2.1 2v2.7s-.3 2.1 4.5 2.1Z" stroke-width="1.5" stroke-linejoin="round"/>'
+        ),
+    },
+    {
+        "file": "postgresql.svg",
+        "label": "PostgreSQL",
+        "color": "#b4c6fc",
+        "paths": (
+            '<ellipse cx="12" cy="6.2" rx="7.2" ry="2.8" stroke-width="1.7"/>'
+            '<path d="M4.8 6.2v11.6c0 1.55 3.22 2.8 7.2 2.8s7.2-1.25 7.2-2.8V6.2" stroke-width="1.7"/>'
+            '<path d="M4.8 12c0 1.55 3.22 2.8 7.2 2.8s7.2-1.25 7.2-2.8" stroke-width="1.6"/>'
+        ),
+    },
+    {
         "file": "rust.svg",
         "label": "Rust",
         "color": "#cbd5e1",
