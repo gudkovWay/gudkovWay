@@ -41,7 +41,7 @@ I'm based in Moscow. Russian is my native language, and I'm fluent in English.
 <br>
 
 <div align="center">
-  <a href="https://github.com/gudkovWay/.dotfiles"><img src="./assets/fetch.png" width="74%" alt="pixfetch system card — CachyOS, Hyprland, Tern, Ryzen 7 9800X3D, RTX 5080"></a>
+  <a href="https://github.com/gudkovWay/.dotfiles"><img src="./assets/fetch.svg" width="80%" alt="pixfetch system card — CachyOS, Hyprland, Tern, Ryzen 7 9800X3D, RTX 5080"></a>
 </div>
 
 <br>

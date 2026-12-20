@@ -6,6 +6,7 @@ Colors are baked explicitly into every SVG (never `currentColor`) so GitHub's
 """
 from __future__ import annotations
 
+import base64
 from html import escape
 from pathlib import Path
 
@@ -13,9 +14,12 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "assets" / "skills"
 BUTTONS_DIR = ROOT / "assets" / "buttons"
 HEADERS_DIR = ROOT / "assets" / "headers"
+FETCH_PORTRAIT = ROOT / "assets" / "fetch-portrait.png"
+FETCH_OUT = ROOT / "assets" / "fetch.svg"
 
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 DISPLAY_FONT = "'Lexend Giga','Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+MONO_FONT = "ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 
 # HyDE-inspired wide-tracked uppercase animated section headers.
 # Saturated cyberpunk lavender/orchid/peach/periwinkle stops maintain >=5.6:1 contrast
@@ -237,6 +241,243 @@ def render_header(item: dict) -> str:
 """
 
 
+FETCH_SOFTWARE = [
+    (
+        "os",
+        "CachyOS",
+        "fill",
+        '<path d="M12 3 4.2 19.5h4.3L12 11.8l3.5 7.7h4.3L12 3Z"/>',
+    ),
+    (
+        "kernel",
+        "7.3.9-2-cachyos",
+        "stroke",
+        '<circle cx="12" cy="12" r="3.4" stroke-width="1.8"/>'
+        '<path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9" stroke-width="1.8" stroke-linecap="round"/>',
+    ),
+    (
+        "wm",
+        "Hyprland",
+        "stroke",
+        '<rect x="3.5" y="4" width="7.2" height="7" rx="1.4" stroke-width="1.8"/>'
+        '<rect x="13.3" y="4" width="7.2" height="16" rx="1.4" stroke-width="1.8"/>'
+        '<rect x="3.5" y="13" width="7.2" height="7" rx="1.4" stroke-width="1.8"/>',
+    ),
+    (
+        "fetch",
+        "pixfetch",
+        "stroke",
+        '<rect x="3" y="4.5" width="18" height="15" rx="2.5" stroke-width="1.8"/>'
+        '<circle cx="8.5" cy="10" r="1.5" stroke-width="1.6"/>'
+        '<path d="m4.5 17 4.5-4.2 3.2 3 2.8-2.6 4.5 3.8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    ),
+    (
+        "term",
+        "tern",
+        "stroke",
+        '<rect x="3" y="4.5" width="18" height="15" rx="2.5" stroke-width="1.8"/>'
+        '<path d="m7.5 9.5 3 2.5-3 2.5M12.5 14.5h4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    ),
+    (
+        "pkgs",
+        "1703 (pacman)",
+        "stroke",
+        '<path d="m12 3 8 4.2v9.6L12 21l-8-4.2V7.2L12 3Z" stroke-width="1.8" stroke-linejoin="round"/>'
+        '<path d="M12 12v9M12 12 4 7.2M12 12l8-4.8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+    ),
+]
+
+FETCH_HARDWARE = [
+    (
+        "cpu",
+        "AMD Ryzen 7 9800X3D",
+        "stroke",
+        '<rect x="6.5" y="6.5" width="11" height="11" rx="2" stroke-width="1.8"/>'
+        '<rect x="10" y="10" width="4" height="4" rx="0.6" stroke-width="1.6"/>'
+        '<path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" stroke-width="1.7" stroke-linecap="round"/>',
+    ),
+    (
+        "gpu",
+        "GeForce RTX 5080",
+        "stroke",
+        '<rect x="3" y="6" width="18" height="12" rx="2" stroke-width="1.8"/>'
+        '<circle cx="9.2" cy="12" r="2.7" stroke-width="1.7"/>'
+        '<circle cx="16.2" cy="12" r="2.1" stroke-width="1.7"/>'
+        '<path d="M6.5 18v2.2M10.5 18v2.2" stroke-width="1.7" stroke-linecap="round"/>',
+    ),
+    (
+        "igpu",
+        "Radeon 610M",
+        "stroke",
+        '<rect x="4" y="5.5" width="16" height="13" rx="2" stroke-width="1.8"/>'
+        '<path d="M8.5 12h7M12 8.5v7" stroke-width="1.8" stroke-linecap="round"/>',
+    ),
+]
+
+FETCH_BARS = [
+    (
+        "mem",
+        40,
+        "stroke",
+        '<rect x="3" y="7" width="18" height="9" rx="1.6" stroke-width="1.8"/>'
+        '<path d="M7.5 10.5v2.5M12 10.5v2.5M16.5 10.5v2.5M6 16v3M10 16v3M14 16v3M18 16v3" stroke-width="1.7" stroke-linecap="round"/>',
+    ),
+    (
+        "disk",
+        48,
+        "stroke",
+        '<rect x="4" y="4" width="16" height="16" rx="2.5" stroke-width="1.8"/>'
+        '<path d="M4.5 14.5h15" stroke-width="1.7"/>'
+        '<circle cx="16" cy="17.2" r="0.9" fill="#7aa2f7" stroke="none"/>',
+    ),
+]
+
+FETCH_PALETTE = [
+    ("#f38ba8", 411, "0.00s"),
+    ("#a6da95", 439, "0.16s"),
+    ("#eed49f", 467, "0.32s"),
+    ("#8aadf4", 495, "0.48s"),
+    ("#c6a0f6", 523, "0.64s"),
+    ("#7dc4df", 551, "0.80s"),
+]
+
+
+def _render_fetch_icon(x: int, baseline_y: int, mode: str, paths: str) -> str:
+    scale = 16.0 / 24.0
+    top_y = baseline_y - 13.5
+    if mode == "fill":
+        attr = 'fill="#7aa2f7"'
+    else:
+        attr = 'fill="none" stroke="#7aa2f7"'
+    return f'    <g transform="translate({x} {top_y:.1f}) scale({scale:.6f})" {attr}>{paths}</g>'
+
+
+def _slanted_segment(x: float, y: float, w: float = 10.0, h: float = 8.0, skew: float = 2.0) -> str:
+    pts = f"{x + skew:.1f},{y:.1f} {x + w + skew:.1f},{y:.1f} {x + w:.1f},{y + h:.1f} {x:.1f},{y + h:.1f}"
+    return pts
+
+
+def render_fetch() -> str:
+    portrait_b64 = base64.b64encode(FETCH_PORTRAIT.read_bytes()).decode("ascii")
+    rows_svg: list[str] = []
+    extra_defs: list[str] = []
+
+    sw_ys = [108, 135, 162, 189, 216, 243]
+    for (label, value, mode, paths), y in zip(FETCH_SOFTWARE, sw_ys):
+        rows_svg.append(_render_fetch_icon(404, y, mode, paths))
+        rows_svg.append(
+            f'    <text x="428" y="{y}" fill="#93c5fd" font-family="{MONO_FONT}" font-size="17" font-weight="600">{escape(label)}</text>'
+        )
+        rows_svg.append(
+            f'    <text x="512" y="{y}" fill="#e6edf3" font-family="{MONO_FONT}" font-size="17" font-weight="400">{escape(value)}</text>'
+        )
+
+    hw_ys = [291, 318, 345]
+    for (label, value, mode, paths), y in zip(FETCH_HARDWARE, hw_ys):
+        rows_svg.append(_render_fetch_icon(404, y, mode, paths))
+        rows_svg.append(
+            f'    <text x="428" y="{y}" fill="#93c5fd" font-family="{MONO_FONT}" font-size="17" font-weight="600">{escape(label)}</text>'
+        )
+        rows_svg.append(
+            f'    <text x="512" y="{y}" fill="#e6edf3" font-family="{MONO_FONT}" font-size="17" font-weight="400">{escape(value)}</text>'
+        )
+
+    bar_ys = [372, 399]
+    for (label, pct, mode, paths), y in zip(FETCH_BARS, bar_ys):
+        rows_svg.append(_render_fetch_icon(404, y, mode, paths))
+        rows_svg.append(
+            f'    <text x="428" y="{y}" fill="#93c5fd" font-family="{MONO_FONT}" font-size="17" font-weight="600">{escape(label)}</text>'
+        )
+        bar_y = y - 10.0
+        for i in range(10):
+            seg_x = 512.0 + i * 13.0
+            seg_lo = i * 10
+            seg_hi = (i + 1) * 10
+            pts = _slanted_segment(seg_x, bar_y)
+            if pct >= seg_hi:
+                rows_svg.append(f'    <polygon points="{pts}" fill="#8aadf4"/>')
+            elif pct <= seg_lo:
+                rows_svg.append(f'    <polygon points="{pts}" fill="#343b52"/>')
+            else:
+                frac = (pct - seg_lo) / 10.0
+                clip_id = f"bar-part-{label}-{i}"
+                extra_defs.append(
+                    f'    <clipPath id="{clip_id}"><rect x="{seg_x:.1f}" y="{bar_y:.1f}" width="{(10.0 + 2.0) * frac:.2f}" height="8.0"/></clipPath>'
+                )
+                rows_svg.append(f'    <polygon points="{pts}" fill="#343b52"/>')
+                rows_svg.append(f'    <polygon points="{pts}" fill="#8aadf4" clip-path="url(#{clip_id})"/>')
+        rows_svg.append(
+            f'    <text x="652" y="{y}" fill="#e6edf3" font-family="{MONO_FONT}" font-size="17" font-weight="400">{pct}%</text>'
+        )
+
+    dots_svg = [
+        f'  <circle cx="{cx}" cy="441" r="7" fill="{color}">'
+        f'<animate attributeName="r" values="7;8.2;7;7" keyTimes="0;0.055;0.11;1" begin="{begin}" dur="7s" repeatCount="indefinite"/>'
+        f"</circle>"
+        for color, cx, begin in FETCH_PALETTE
+    ]
+
+    extra_defs_block = ("\n" + "\n".join(extra_defs)) if extra_defs else ""
+    rows_block = "\n".join(rows_svg)
+    dots_block = "\n".join(dots_svg)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="800" height="496" viewBox="0 0 800 496" role="img" aria-label="pixfetch system card — CachyOS, Hyprland, Tern, AMD Ryzen 7 9800X3D, GeForce RTX 5080, Radeon 610M">
+  <defs>
+    <linearGradient id="fetch-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b1f2d"/>
+      <stop offset="100%" stop-color="#161925"/>
+    </linearGradient>
+    <linearGradient id="fetch-top-glint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9f75ee" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#9f75ee" stop-opacity="0.48"/>
+      <stop offset="52%" stop-color="#cb6ec2" stop-opacity="0.55"/>
+      <stop offset="76%" stop-color="#df7955" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#df7955" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="card-clip">
+      <rect x="0.75" y="0.75" width="798.5" height="494.5" rx="16"/>
+    </clipPath>
+    <clipPath id="top-edge-clip">
+      <rect x="16" y="0" width="768" height="2"/>
+    </clipPath>
+    <clipPath id="portrait-clip">
+      <rect x="32" y="32" width="340" height="432" rx="10"/>
+    </clipPath>{extra_defs_block}
+  </defs>
+
+  <g clip-path="url(#card-clip)">
+    <rect x="0" y="0" width="800" height="496" fill="url(#fetch-bg)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="798.5" height="494.5" rx="16" fill="none" stroke="#2f3549" stroke-width="1.5"/>
+
+  <g clip-path="url(#top-edge-clip)">
+    <rect x="-140" y="0" width="140" height="1.5" fill="url(#fetch-top-glint)">
+      <animate attributeName="x" values="-140;800;800" keyTimes="0;0.333;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" dur="9s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <g clip-path="url(#portrait-clip)">
+    <image href="data:image/png;base64,{portrait_b64}" x="32" y="32" width="340" height="432" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <rect x="32.5" y="32.5" width="339" height="431" rx="10" fill="none" stroke="#41465b" stroke-width="1"/>
+
+  <text x="404" y="60" fill="#b4ceff" font-family="{MONO_FONT}" font-size="20" font-weight="700">q@owl</text>
+  <rect x="474" y="44" width="9" height="18" rx="1.5" fill="#b49af5" opacity="0.8">
+    <animate attributeName="opacity" values="0.28;0.85;0.28" dur="2.8s" repeatCount="indefinite"/>
+  </rect>
+
+  <line x1="404" y1="78" x2="768" y2="78" stroke="#3a4056" stroke-width="1"/>
+  <line x1="404" y1="262" x2="768" y2="262" stroke="#3a4056" stroke-width="1"/>
+
+  <g>
+{rows_block}
+  </g>
+
+{dots_block}
+</svg>
+"""
+
+
 def main() -> None:
     SKILLS_DIR.mkdir(parents=True, exist_ok=True)
     BUTTONS_DIR.mkdir(parents=True, exist_ok=True)
@@ -247,7 +488,9 @@ def main() -> None:
         (BUTTONS_DIR / item["file"]).write_text(render_button(item), encoding="utf-8")
     for item in HEADERS:
         (HEADERS_DIR / item["file"]).write_text(render_header(item), encoding="utf-8")
-    print(f"Generated {len(SKILLS)} skill pills, {len(BUTTONS)} CTA buttons, and {len(HEADERS)} animated headers.")
+    if FETCH_PORTRAIT.exists():
+        FETCH_OUT.write_text(render_fetch(), encoding="utf-8")
+    print(f"Generated {len(SKILLS)} skill pills, {len(BUTTONS)} CTA buttons, {len(HEADERS)} animated headers, and fetch.svg.")
 
 
 if __name__ == "__main__":
