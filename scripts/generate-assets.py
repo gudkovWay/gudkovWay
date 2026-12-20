@@ -12,8 +12,32 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "assets" / "skills"
 BUTTONS_DIR = ROOT / "assets" / "buttons"
+HEADERS_DIR = ROOT / "assets" / "headers"
 
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+DISPLAY_FONT = "'Lexend Giga','Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+
+# HyDE-inspired wide-tracked uppercase animated section headers.
+# Saturated cyberpunk lavender/orchid/peach/periwinkle stops maintain >=5.6:1 contrast
+# on GitHub Dark (#0d1117) and >=3.0:1 (WCAG AA Large) on GitHub Light (#ffffff).
+HEADERS = [
+    {
+        "file": "intro.svg",
+        "slug": "intro",
+        "title": "HEY, I'M IURII",
+        "aria": "Hey, I'm Iurii",
+        "width": 520,
+        "letter_spacing": "4.4",
+    },
+    {
+        "file": "beyond-code.svg",
+        "slug": "beyond-code",
+        "title": "WHEN I'M NOT SHIPPING CODE",
+        "aria": "When I'm not shipping code",
+        "width": 880,
+        "letter_spacing": "4.0",
+    },
+]
 
 # Clean 24x24 geometric / monochrome icons matching Lucy silver-lilac + rainy slate palette
 SKILLS = [
@@ -161,14 +185,69 @@ def render_button(item: dict) -> str:
     )
 
 
+def render_header(item: dict) -> str:
+    slug = item["slug"]
+    title = escape(item["title"])
+    aria = escape(item["aria"])
+    width = item["width"]
+    letter_spacing = item["letter_spacing"]
+    glint_w = 150
+    glint_start = -glint_w - 16
+    glint_end = width + 24
+    period = 420
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="44" viewBox="0 0 {width} 44" role="img" aria-label="{aria}">
+  <defs>
+    <linearGradient id="text-{slug}" x1="-{period}" y1="0" x2="0" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat">
+      <stop offset="0%" stop-color="#9f75ee"/>
+      <stop offset="25%" stop-color="#cb6ec2"/>
+      <stop offset="50%" stop-color="#df7955"/>
+      <stop offset="75%" stop-color="#5f88ee"/>
+      <stop offset="100%" stop-color="#9f75ee"/>
+      <animate attributeName="x1" from="-{period}" to="0" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="0" to="{period}" dur="7s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="rule-base-{slug}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9f75ee" stop-opacity="0.62"/>
+      <stop offset="45%" stop-color="#cb6ec2" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#7c869f" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="rule-glint-{slug}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9f75ee" stop-opacity="0"/>
+      <stop offset="32%" stop-color="#caa6f7" stop-opacity="0.88"/>
+      <stop offset="52%" stop-color="#faa178" stop-opacity="0.98"/>
+      <stop offset="72%" stop-color="#89b4fa" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#5f88ee" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="rule-clip-{slug}">
+      <rect x="0" y="38" width="{width}" height="1.5" rx="0.75"/>
+    </clipPath>
+  </defs>
+  <text x="0" y="27" fill="url(#text-{slug})" font-family="{DISPLAY_FONT}" font-size="21" font-weight="600" letter-spacing="{letter_spacing}">{title}</text>
+  <rect x="0" y="38" width="{width}" height="1.5" rx="0.75" fill="url(#rule-base-{slug})"/>
+  <g clip-path="url(#rule-clip-{slug})">
+    <rect x="{glint_start}" y="38" width="{glint_w}" height="1.5" rx="0.75" fill="url(#rule-glint-{slug})">
+      <animate attributeName="x" values="{glint_start};{glint_end};{glint_end}" keyTimes="0;0.66;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1" dur="5.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0" y="37.75" width="28" height="2" rx="1" fill="#9f75ee">
+    <animate attributeName="fill" values="#9f75ee;#cb6ec2;#df7955;#5f88ee;#9f75ee" dur="7s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.65;1;0.65" dur="3.5s" repeatCount="indefinite"/>
+  </rect>
+</svg>
+"""
+
+
 def main() -> None:
     SKILLS_DIR.mkdir(parents=True, exist_ok=True)
     BUTTONS_DIR.mkdir(parents=True, exist_ok=True)
+    HEADERS_DIR.mkdir(parents=True, exist_ok=True)
     for item in SKILLS:
         (SKILLS_DIR / item["file"]).write_text(render_skill(item), encoding="utf-8")
     for item in BUTTONS:
         (BUTTONS_DIR / item["file"]).write_text(render_button(item), encoding="utf-8")
-    print(f"Generated {len(SKILLS)} skill pills and {len(BUTTONS)} CTA buttons.")
+    for item in HEADERS:
+        (HEADERS_DIR / item["file"]).write_text(render_header(item), encoding="utf-8")
+    print(f"Generated {len(SKILLS)} skill pills, {len(BUTTONS)} CTA buttons, and {len(HEADERS)} animated headers.")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 <img src="./assets/sidebar.jpg" width="26%" align="right" alt="Moody rainy cyberpunk rooftop overlooking a night megacity">
 
-### Hey, I'm Iurii — aka `capitalism slave`
+<p><img src="./assets/headers/intro.svg" height="44" alt="Hey, I'm Iurii"></p>
 
-**Full-stack engineer with frontend roots and a slight obsession with how things work.**
+**aka `capitalism slave` — Full-stack engineer with frontend roots and a slight obsession with how things work.**
 
 I build high-volume payment systems, from the interfaces people use to the services behind them.<br>Most of that work lives on private GitLab under NDA.
 
@@ -30,7 +30,7 @@ GitHub is my open-source lab — Linux desktops, developer tooling, and infrastr
 
 <br clear="right">
 
-### When I'm not shipping code
+<p><img src="./assets/headers/beyond-code.svg" width="100%" alt="When I'm not shipping code"></p>
 
 I once wanted a nicer Linux desktop. Somehow that turned into profiling memory usage,<br>syncing my lights with my wallpaper, and controlling coding agents from my phone.
 
@@ -38,7 +38,7 @@ I'm based in Moscow. Russian is my native language, and I'm fluent in English.
 
 *Always happy to talk about software, hardware, or unnecessarily elaborate desktop setups.*
 
-### My system
+<br>
 
 <div align="center">
   <a href="https://github.com/gudkovWay/.dotfiles"><img src="./assets/fetch.png" width="74%" alt="pixfetch system card — CachyOS, Hyprland, Tern, Ryzen 7 9800X3D, RTX 5080"></a>
