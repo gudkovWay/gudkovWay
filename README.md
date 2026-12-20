@@ -38,6 +38,14 @@ I'm based in Moscow. Russian is my native language, and I'm fluent in English.
 
 *Always happy to talk about software, hardware, or unnecessarily elaborate desktop setups.*
 
+### My system
+
+<div align="center">
+  <a href="https://github.com/gudkovWay/.dotfiles"><img src="./assets/fetch.png" width="74%" alt="pixfetch system card — CachyOS, Hyprland, Tern, Ryzen 7 9800X3D, RTX 5080"></a>
+</div>
+
+<br>
+
 <div align="center">
   <a href="https://t.me/IuriiGudkov"><img src="./assets/buttons/telegram.svg" height="28" alt="Telegram"></a>
   <a href="https://github.com/gudkovWay/.dotfiles"><img src="./assets/buttons/workstation.svg" height="28" alt="Workstation"></a>
