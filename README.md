@@ -1,16 +1,45 @@
-## I build the tools I work with.
+<img src="./assets/sidebar.jpg" width="26%" align="right" alt="Moody rainy cyberpunk rooftop overlooking a night megacity">
 
-Linux desktop engineering, developer infrastructure, and tooling for AI coding agents.
+### Hey, I'm Iurii — aka `gudkovWay`
 
-**Workstation**  
-[`.dotfiles`](https://github.com/gudkovWay/.dotfiles) — A Wayland workstation (CachyOS, Hyprland Lua, lightweight Quickshell setup) with persistent cgroup v2 resource-aware execution for parallel coding agents.
+**Full-stack engineer with frontend roots and a slight obsession with how things work.**
 
-**Developer tooling**  
-[`tern-companion`](https://github.com/gudkovWay/tern-companion) — Original Rust loopback broker, offline GigaAM speech recognition, and Smart Composer API for mobile workflows, paired with my [`tern`](https://github.com/gudkovWay/tern) Android cockpit fork.
+I build high-volume payment systems, from the interfaces people use to the services behind them.<br>Most of that work lives on private GitLab under NDA.
 
-**Desktop integrations**  
-[`shell-openrgb-sync`](https://github.com/gudkovWay/shell-openrgb-sync) & [`shell-gamepad-launcher`](https://github.com/gudkovWay/shell-gamepad-launcher) — Multi-shell (Quickshell & Noctalia) hardware accent sync with LED gamma/night-dimming and a shake-to-open Wayland gamepad launcher.
+GitHub is my open-source lab — Linux desktops, developer tooling, and infrastructure for AI agents.
 
----
+*I like my interfaces quiet and my failure modes loud.*
 
-`Linux` · `Rust` · `Python` · `QML` · `Lua`
+<pre>
+◇  Frontend     TypeScript · Vue 3 · Nuxt
+◆  Backend      APIs · Services · Payments
+⌘  Engineering  Architecture · Automated testing
+›  AI tooling   Rust · Python · Agents · cgroups
+◈  Desktop      Wayland · Quickshell · Vulkan
+</pre>
+
+<p>
+  <a href="https://www.typescriptlang.org/"><img src="./assets/skills/typescript.svg" height="30" alt="TypeScript"></a>
+  <a href="https://vuejs.org/"><img src="./assets/skills/vue.svg" height="30" alt="Vue"></a>
+  <a href="https://nuxt.com/"><img src="./assets/skills/nuxt.svg" height="30" alt="Nuxt"></a>
+  <a href="https://github.com/gudkovWay/tern-companion"><img src="./assets/skills/rust.svg" height="30" alt="Rust"></a>
+  <a href="https://github.com/gudkovWay/.dotfiles"><img src="./assets/skills/linux.svg" height="30" alt="Linux"></a>
+</p>
+
+<br clear="right">
+
+### When I'm not shipping code
+
+I once wanted a nicer Linux desktop. Somehow that turned into profiling memory usage,<br>syncing my lights with my wallpaper, and controlling coding agents from my phone.
+
+I'm based in Moscow. Russian is my native language, and I'm fluent in English.
+
+*Always happy to talk about software, hardware, or unnecessarily elaborate desktop setups.*
+
+<div align="center">
+  <a href="https://t.me/IuriiGudkov"><img src="./assets/buttons/telegram.svg" height="28" alt="Telegram"></a>
+  <a href="https://github.com/gudkovWay/.dotfiles"><img src="./assets/buttons/workstation.svg" height="28" alt="Workstation"></a>
+  <a href="https://github.com/gudkovWay?tab=repositories"><img src="./assets/buttons/repositories.svg" height="28" alt="Repositories"></a>
+</div>
+
+<!-- This repository powers the public @gudkovWay profile. -->
